@@ -1,0 +1,16 @@
+[package]
+name = "partition_simpoint"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+[lib]
+crate-type = ["dylib"]
+
+[dependencies]
+trace_plugin = { path = "../../trace_plugin" }
+clap = "4.5.1"
+flate2 = "1.0"
+indicatif = "0.17.8"
+rayon = "1.10.0"
+fxhash = "0.2.1"

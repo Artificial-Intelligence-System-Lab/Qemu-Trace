@@ -1,0 +1,18 @@
+
+syntax = "proto2";
+
+package ProtoMessage;
+
+message MemPacket {
+  enum RecordType
+  {
+    INVALID = 0;
+    LOAD = 1;
+    STORE = 2;
+  }
+  required RecordType type = 1 [default = INVALID];
+  required uint64 v_addr = 2;
+  required uint32 size = 3;
+  required uint64 pc = 4;
+  optional uint32 flags = 5;
+}

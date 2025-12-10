@@ -1,0 +1,50 @@
+[package]
+name = "trace"
+version = "0.1.0"
+edition = "2021"
+description = "Qemu-Trace: A powerful program trace capture and analysis framework built on top of QEMU"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "trace"
+crate-type = ["cdylib"]
+
+[dependencies]
+trace_plugin = { path = "./trace_plugin" }
+memfd-exec = "0.2.1"
+qemu = { version = "9.0.0-v0", features = [
+  "plugins",
+  "x86_64-linux-user",
+  "enable-feature-capstone",
+  "enable-feature-avx2",
+  "enable-feature-avx512bw",
+  "enable-feature-avx512f",
+  "binaries",
+  "enable-feature-kvm",
+] }
+qemu-plugin = { version = "9.0.0-v0" }
+anyhow = "1.0.79"
+ctor = "0.2.6"
+virtual_to_physical = { path = "./virtual_to_physical/" }
+typed-builder = "0.18.0"
+clap = { version = "4.4.7", features = ["derive"] }
+libc = "0.2.149"
+inventory = "0.3.12"
+lazy_static = "1.4.0"
+once_cell = "1.18.0"
+mmap-sync = "1.0.2"
+fxhash = "0.2.1"
+serde = { version = "1.0.190", features = ["derive"] }
+serde_json = "1.0.108"
+threadpool = "1.8.1"
+indicatif = "0.17.7"
+flate2 = { version = "1.0.28", features = [
+  "zlib-ng",
+], default-features = false }
+yaxpeax-x86 = "1.2.2"
+rayon = "1.8.0"
+libloading = "0.8.1"
+chrono = "0.4.31"
+my_logger = "0.2.1"
+nix = { version = "0.28.0", features = ["process", "signal"] }

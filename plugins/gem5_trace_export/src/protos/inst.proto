@@ -1,0 +1,12 @@
+
+syntax = "proto2";
+
+package ProtoMessage;
+
+message InstPacket {
+  required uint64 tick = 1;
+  required uint64 addr = 2;
+  required uint32 size = 3;
+  optional uint32 flags = 4;
+  optional uint64 pc = 5;
+}

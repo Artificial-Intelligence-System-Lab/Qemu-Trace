@@ -1,0 +1,9 @@
+/target
+/Cargo.lock
+*.txt
+*.json
+/output
+**/__pycache__/
+*.log
+*.gz
+*.out

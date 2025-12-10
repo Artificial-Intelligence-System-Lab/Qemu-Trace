@@ -1,0 +1,19 @@
+
+syntax = "proto2";
+
+package ProtoMessage;
+
+message JadePacket {
+  enum RecordType
+  {
+    INVALID = 0;
+    LOAD = 1;
+    STORE = 2;
+    INST = 3;
+  }
+  required RecordType type = 1 [default = INVALID];
+  required uint64 v_addr = 2;
+  required uint64 pc = 3;
+  required uint32 size = 4;
+  required uint32 tid = 5;
+}

@@ -1,0 +1,3 @@
+[hooks]
+init = ["init-script.rhai"]
+pre = ["pre-script.rhai"]

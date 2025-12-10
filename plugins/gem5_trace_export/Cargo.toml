@@ -1,0 +1,20 @@
+[package]
+name = "gem5_trace_export"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+[lib]
+crate-type = ["dylib"]
+
+[dependencies]
+trace_plugin = { path = "../../trace_plugin" }
+protobuf = { version = "3.3.0", features = ["with-bytes"] }
+flate2 = { version = "1.0.28", features = [
+  "zlib-ng",
+], default-features = false }
+clap = "4.5.1"
+
+
+[build-dependencies]
+protobuf-codegen = "3.3.0"
